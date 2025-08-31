@@ -1,0 +1,1339 @@
+{\rtf1\ansi\ansicpg1252\deff0\nouicompat\deflang1033{\fonttbl{\f0\fnil\fcharset0 Calibri;}{\f1\fnil Calibri;}{\f2\fnil\fcharset1 Cambria Math;}{\f3\fnil\fcharset0 Cambria Math;}}
+{\colortbl ;\red255\green0\blue0;\red0\green77\blue187;\red0\green176\blue80;\red192\green192\blue192;\red0\green255\blue255;\red255\green192\blue0;\red0\green0\blue0;\red204\green180\blue0;\red128\green128\blue128;\red0\green0\blue255;\red0\green128\blue128;\red155\green0\blue211;\red209\green99\blue73;\red75\green172\blue198;\red79\green129\blue189;\red192\green80\blue77;\red255\green255\blue0;\red0\green0\blue128;}
+{\*\generator Riched20 10.0.22621}{\*\mmathPr\mmathFont2\mwrapIndent1440 }\viewkind4\uc1 
+\pard\sa200\sl276\slmult1\f0\fs22\lang9\tab\tab\tab\cf1\b JAVASCRIPT PROPERTIES\cf0\b0\par
+\tab\tab\tab\cf1\b VARIABLES\cf0\b0\par
+One of the most important concepts in programming is variables. A variable points to a specific memory address that stores a value. Variables are given a name which can be used throughout your code to access that value.\par
+Declaring a variable means giving it a name. In JavaScript, this is often done with the let or const(constant)keyword.\par
+Variable naming follows specific rules: names can include letters, numbers, dollar signs, and underscores, but cannot contain spaces and must not begin with a number.\par
+Note: It is common practice to end statements in JavaScript with a semicolon. ;\par
+And when a variable is not given a value it is undefined and a variable can be reasigned to a variable.\par
+Variables in JavaScript are available in a specific scope. In other words, where a variable is declared determines where in your code it can be used.\par
+\cf2\b The first scope is the global scope. Variables that are declared outside of any "block" like a function or for loop are in the global scope. Your character, count, and rows variables are all in the global scope.\par
+\cf0\b0 When a variable is in the global scope, a function can access it in its definition. Here is an example of a function using a global title variable:\par
+Example Code\par
+\b const title = "Professor ";\par
+function demo(name) \{\par
+  return title + name;\par
+\}\par
+demo("Naomi")\par
+\cf2 Variables can also be declared inside a function. These variables are considered to be in the local scope, or block scope. A variable declared inside a function can only be used inside that function. If you try to access it outside of the function, you get a reference error.\par
+\cf3 Values returned out of a function are used by calling the function. You can use the function call directly as the value it returns, or capture the returned value in a variable. This way, you can use the value assigned to a locally scoped variable, outside the function it was created in.\par
+Example Code\par
+function getName() \{\par
+  const name = "Camper cat";\par
+  return name;\par
+\}\par
+console.log(getName()); // "Camper cat"\par
+const capturedReturnValue = getName();\par
+console.log(capturedReturnValue); // "Camper cat"\par
+console.log(name); // reference error\par
+\cf2 In programming, prefixing a variable with is or has is a common practice to signify that the variable represents a boolean value.\cf3\par
+\cf0\b0 Here are a few examples:\par
+Example Code\par
+\cf2\b let isRunning = true;\par
+let hasCompleted = false;\i\par
+\cf0\b0\i0\par
+\par
+\tab\tab\tab\cf1\b DATA TYPES\cf0\b0\par
+\tab JavaScript has seven primitive data types\par
+
+\pard\sa200\sl276\slmult1\tx2250 1. \cf1 STRING\cf0 :  In JavaScript, a string represents a sequence of characters and can be enclosed in either single (') or double (") quotes.\par
+
+\pard\sa200\sl276\slmult1 Note that strings are immutable, which means once they are created, they cannot be changed. The variable can still be reassigned another value. \par
+\b JavaScript provides a .\cf2\i replace() method \cf0\i0 that enables you to replace characters in a string with another string. This method accepts two arguments. The first argument is the character sequence to be replaced, which can be either a string or a regex pattern. The second argument is the string that replaces the matched sequence.\par
+Since strings are immutable, the replace method returns a new string with the replaced characters.\par
+In this example, the replace method is used to replace all instances of the letter l with the number 1 in the string hello.\par
+Example Code\par
+\cf2\i "hello".replace(/l/g, "1");\par
+\cf0 Strings have a \cf3 .match() method, \cf0 which takes a regex argument. .match() will return an array of match results \f1\endash  containing either the first match, or all matches if the global flag is used.\par
+Example Code\par
+\cf3 const str = 'example string';\par
+const regex = /example/;\par
+const result = str.match(regex); // Returns ['example']\par
+\cf0 When you need to lower case a string, you can use the \cf2 toLowerCase() method\cf0 . This method returns the calling string value converted to lower case.\par
+Example Code\par
+const firstName = 'JESSICA';\par
+console.log(firstName.toLowerCase()); // Output: jessica\par
+Finally, you need to make the #output element visible so the user can see your text. Your output variable is an Element, which has a classList property. This property has a .\cf2 remove() \cf0 method, which accepts a string representing the class to remove from the element.\par
+Example Code\par
+\cf2 const paragraphElement = document.getElementById('paragraph');\par
+paragraphElement.classList.remove('hide');\par
+\cf0\highlight4 The \cf2 classList property \cf0 has an .\cf2 add() \cf0 method which is the opposite of the .\cf3 remove() \cf0 method. It accepts a string representing the class to add to the element.\par
+Another method to use with the \cf2 classList property is the toggle method\cf0 .\par
+The toggle method will add the class if it is not present on the element, and remove the class if it is present on the element.\par
+Example Code\par
+element.classList.toggle("class-to-toggle");\par
+\par
+\highlight0 For a reliable way to convert a value into a string, even falsy values like null and undefined, you can use the \cf2 String() function\cf0 . For example:\par
+Example Code\par
+const num = 5;\par
+console.log(String(num)); // "5"\par
+console.log(String(null)); // "null"\par
+\highlight4\i0\f0\par
+\highlight0\b0 2.\cf1 Number\cf0 : Represents\highlight5  \highlight0 numeric values. It includes integers, decimals (floating-point numbers), and even special values like Infinity and -Infinity.\par
+\b In HTML, number inputs allow for exponential notation (such as 1e10). You need to filter those out.\b0\par
+3.\cf1 Boolean\cf0 :\par
+Represents true or false values. Used for logical operations and conditions.\par
+\b Example\b0 :\par
+\highlight4 let isSunny = true;\par
+let hasPermission = false;\par
+\par
+\highlight0\fs24 4.\cf1 Null\cf0 : Represents the intentional absence of any value. It\rquote s a special value that indicates \ldblquote nothing.\rdblquote\par
+\b Example\b0 :\par
+\highlight4 let myVariable = null;\par
+\par
+\highlight0 5. \cf1 Undefined\cf0 : Represents a variable that has been declared but hasn\rquote t been assigned any value yet.\par
+\b Example\b0 :\par
+JavaScript\par
+\highlight4 let uninitializedVar;\par
+\par
+\highlight0 6. \cf1 Symbol (ES6): \cf0 A unique and immutable value used as object property keys. Symbols are often used for creating private properties or customizing built-in behavior.\par
+\b Example\b0 :\par
+\highlight4 const uniqueId = Symbol("myUniqueId");\par
+\par
+\highlight0\tab\tab\tab\cf1\b TRUTHY OR FALSY VALUE\cf0\b0\par
+\b In JavaScript, values can either be truthy or falsy. \cf2 A value is truthy if it evaluates to true when converted to a \cf3 Boolean\cf0 . A value is falsy if it evaluates to false when converted to a Boolean. null is an example of a falsy value.\b0\par
+You need to check if invalidInputMatch is truthy \f1\endash  you can do this by passing the variable directly to your if condition (without a comparison operator). Here's an example of checking the truthiness of helloWorld.\par
+Example Code\par
+if (helloWorld) \{\par
+\par
+\}\par
+\b  In JavaScript, some common falsy values you'll see are null, undefined, the number 0, and empty strings.\par
+Rather than check if a value is equal to a falsy value, you can use the \cf2 logical NOT operator (!) to check if the value itself is falsy\cf0 . For example:\par
+Example Code\par
+const num = 0;\par
+console.log(num === 0); // true\par
+console.log(!num); // true\highlight4\f0\fs22\par
+\highlight0\b0\par
+\tab\tab\tab\cf1\b JAVASCRIPT NAMING CONVENTION\par
+\cf0\b0 When variable names are more than one word, there are specific naming conventions for how you capitalize the words. In JavaScript, the convention to use is camel case.\par
+Camel case means that the first word in the name is entirely lowercase, but the following words are all title-cased. Here are some examples of camel case:\par
+Example Code:\par
+let variableOne;\par
+let secondVariable;\par
+let yetAnotherVariable;\par
+let thisIsAnAbsurdlyLongName;\par
+\tab\par
+\tab\tab\tab\cf1\b ARRAY\par
+\cf0\b0 In programming, you will often need to work with lots of data. There are many data structures that can help you organize and manage your data. One of the most basic data structures is an array.\par
+An array is a non-primitive data type that can hold a series of values. Non-primitive data types differ from primitive data types in that they can hold more complex data. Primitive data types like strings and numbers can only hold one value at a time.\par
+Arrays are denoted using square brackets ([]). Here is an example of a variable with the value of an empty array:\par
+Example Code\par
+let array = [];\par
+When an array holds values, or elements, those values are separated by commas. Here is an array that holds two strings:\sub\-=\nosupersub\par
+Example Code\par
+let array = ["first", "second"];\par
+The order of values in an array is important, so follow that order. Remember that strings are case-sensitive.\par
+You can access the values inside an array using the index of the value. An index is a number representing the position of the value in the array, starting from 0 for the first value.\par
+You can access the value using bracket notation, such as array[0].\par
+Arrays are special in that they are considered \cf2\b\i mutable\cf0\b0\i0 . This means you can change the value at an index directly.\par
+For example, this code would assign the number 25 to the second element in the array:\par
+Example Code\par
+let array = [1, 2, 3];\par
+array[1] = 25;\par
+console.log(array); // prints [1, 25, 3]\par
+Notice how the value inside your rows array has been changed directly? This is called mutation. As you learn more about arrays, you will learn when to mutate an array, and when you should not.\par
+Before moving on, this is a great opportunity to learn a common array use. Currently, your code accesses the last element in the array with rows[2]. But you may not know how many elements are in an array when you want the last one.\par
+You can make use of the .\cf2\b\i length \cf0\b0\i0 property of an array - this returns the number of elements in the array. To get the last element of any array, you can use the following syntax:\par
+Example Code\par
+array[array.length - 1]\par
+array.length returns the number of elements in the array. By subtracting 1, you get the index of the last element in the array. You can apply this same concept to your rows array.\par
+ \tab\tab\cf2\b ARRAY METHODS\par
+\cf0\b0 A method in JavaScript is a function that's associated with certain values or objects. An example you've already encountered is the .log() method, which is part of the console object.\par
+Arrays have their own methods, and the first you will explore is the .\cf2\b push()\cf0\b0  method. This allows you to "push" a value to the end of an array. Here is an example to add the number 12 to the end of an array:\par
+.push() returns the new length of the array, after adding the value you give it.\par
+Example Code\par
+\b\i array.push(12);\par
+\b0\i0 Another method essential for this project is the .\cf2\b\i pop() \cf0\b0\i0 method. It removes the last element from an array and returns that element.\par
+When a method returns a value, you can think of it as giving the value back to you, making it available for use in other parts of your code.\par
+You should have seen "freeCodeCamp" printed to the console. This is because .\b pop() \b0 returns the value that was removed from the array - and you pushed "freeCodeCamp" to the end of the array earlier.\par
+Arrays have a special length property that allows you to see how many values, or elements, are in the array. You would access this property using syntax \cf2\b\i like myArray.length\cf0\b0\i0 .\par
+\highlight4 Note that rows.length in the padRow call would give you an off-by-one error, because done is incremented before the call.\highlight0\tab\par
+\par
+The .\cf2\b\i unshift() \cf0\b0\i0 method of an array allows you to add a value to the beginning of the array, unlike .push() which adds the value at the end of the array. .unshift() returns the new length of the array it was called on.\par
+Example Code\par
+\b const countDown = [2, 1, 0];\par
+const newLength = countDown.unshift(3);\par
+console.log(countDown); // [3, 2, 1, 0]\par
+console.log(newLength); // 4\par
+\b0 Arrays also have a .\cf2\b\i shift() \cf0\b0\i0 method. This will remove the first element of the array, unlike .pop() which removes the last element. Here is an example of the .shift() method:\par
+Example Code\par
+\b const numbers = [1, 2, 3];\par
+numbers.shift();\par
+The numbers array would be [2, 3].\par
+\par
+\b0 The .\cf2\b\i includes() \cf0\b0\i0 method determines if an array contains an element and will return either true or false.\par
+Here is an example of the .includes() syntax:\par
+Example Code\par
+\b const numbersArray = [1, 2, 3, 4, 5]\par
+const number = 3\par
+if (numbersArray.includes(number)) \{\par
+  console.log("The number is in the array.")\par
+\}\par
+Array object has a .\cf2 from() \cf0 method that accepts an array-like and returns an array. This is helpful when you want access to more robust array methods, which you will learn about in a future project.\par
+The following example takes a NodeList of li elements and converts it to an array of li elements:\par
+Example Code\par
+<ul>\par
+  <li>List 1</li>\par
+  <li>List 2</li>\par
+  <li>List 3</li>\par
+</ul>\par
+const listItemsArray = Array.from(document.querySelectorAll('li'));\par
+console.log(listItemsArray); //Output: (3) [li, li, li]\par
+\par
+\tab\tab\tab\cf2 MAP METHOD\cf0\par
+\cf6 The map() method is used to iterate through an array and return a new array. It's helpful when you want to create a new array based on the values of an existing array. For example:\par
+\cf0 Example Code\par
+const numbers = [1, 2, 3];\par
+const doubledNumbers = numbers.map((number) => number * 2); // doubledNumbers will be [2, 4, 6]\par
+Notice that the map() method takes a function as an argument. This is called a callback function, which is a function that is passed to another function as an argument. In the example above, the callback function is (number) => number * 2, and it's run on each element in the numbers array. The map() method then returns a new array with the results.\par
+\par
+The \cf2 join() method \cf0 is used to concatenate all the elements of an array into a single string. It takes an optional parameter called a separator which is used to separate each element of the array. For example:\par
+Example Code\par
+const exampleArr = ["This", "is", "a", "sentence"];\par
+const sentence = exampleArr.join(" "); // Separator takes a space character\par
+console.log(sentence); // Output: "This is a sentence"\par
+\par
+\cf2 The sort() method \cf0 converts elements of an array into strings and sorts them in place based on their values in the UTF-16 encoding.\par
+Example Code\par
+const names = ["Tom", "Jessica", "Quincy", "Naomi"];\par
+names.sort() // ["Jessica", "Naomi", "Quincy", "Tom"]\par
+\cf2 To sort the songs in alphabetical order by title, you will need to pass in a compare callback function into your sort() method.\par
+\cf3 Here is an example of sorting a list of fruits by name.\par
+\cf0 Example Code\par
+const fruits = [\par
+  \{ name: "Apples", price: 0.99 \},\par
+  \{ name: "Blueberries", price: 1.49 \},\par
+  \{ name: "Grapes", price: 2.99 \},\par
+];\par
+fruits.sort((a, b) => \{\par
+  if (a.name < b.name) \{\par
+    return -1;\par
+  \}\par
+  if (a.name > b.name) \{\par
+    return 1;\par
+  \}\par
+  return 0;\par
+\});\par
+\cf3 The sort() method accepts a compare callback function that defines the sort order.\cf0\par
+In this example, the first condition (a.name < b.name) checks if the name of the first fruit is less than the name of the second fruit. If so, the first fruit is sorted before the second fruit.\par
+\cf2 Strings are compared \cf0 lexicographically \cf2 which means they are compared character by character. For example, "Apples" is less than "Bananas" because "A" comes before "B" in the alphabet.\cf0\par
+The reason \cf2 why this example is returning numbers is because the sort() method is \cf0 expecting a number to be returned. If you return a negative number, the first item is sorted before the second item.\par
+Example Code\par
+const fruits = [\par
+  \{ name: "Apples", price: 0.99 \},\par
+  \{ name: "Blueberries", price: 1.49 \},\par
+  \{ name: "Grapes", price: 2.99 \},\par
+];\par
+fruits.sort((a, b) => \{\par
+  if (a.name < b.name) \{\par
+    return -1;\par
+  \}\par
+  if (a.name > b.name) \{\par
+    return 1;\par
+  \}\par
+  return 0;\par
+\});\par
+\cf2 Another use case for the \cf3 sort() callback function \cf2 is to randomize an array.\par
+\cf3 One way to randomize an array of items would be to \cf2 subtract 0.5 from Math.random() \cf3 which produces random values that are either positive or negative\cf0 . This makes the comparison result a mix of positive and negative values, leading to a random ordering of elements.\par
+Example Code\par
+const names = ["Tom", "Jessica", "Quincy", "Naomi"];\par
+names.sort(() => Math.random() - 0.5);\par
+\highlight4 The .sort() method mutates the original array - in other words, it modifies the order of the elements directly. This is generally considered bad practice, as it can result in unexpected side effects.\highlight0\par
+\highlight4 Instead, you should \cf3 use the .toSorted() method\cf0 , which creates a new array.\highlight0\par
+\par
+The \cf2 find() method \cf0 retrieves the first element within an array that fulfills the conditions specified in the provided callback function. If no element satisfies the condition, the method returns undefined.\par
+In the example below, the find() method is used to find the first number greater than 25:\par
+Example Code\par
+const numbers = [10, 20, 30, 40, 50];\par
+// Find the first number greater than 25\par
+const foundNumber = numbers.find((number) => number > 25);\par
+console.log(foundNumber); // Output: 30\par
+ The \cf2 indexOf() array method \cf0 returns the first index at which a given element can be found in the array, or -1 if the element is not present.\par
+Example Code\par
+const animals = ["dog", "cat", "horse"];\par
+animals.indexOf("cat") // 1\par
+\cf1 The forEach method \cf0 is used to loop through an array and perform a function on each element of the array. For example, suppose you have an array of numbers and you want to log each number to the console.\par
+Example Code\par
+const numbers = [1, 2, 3, 4, 5];\par
+// Using forEach to iterate through the array\par
+numbers.forEach((number) => \{\par
+  console.log(number); // 1, 2, 3, 4, 5\par
+\});\par
+\cf2\highlight4 There is another way to write the forEach\cf0 . Instead of using a block body () => \{\} for the callback, you can use an expression body () =>.\par
+\highlight0 You will have to convert the if...else statements into an expression. Write the expression as a ternary and use a single assignment for the ternary.\par
+Example Code\par
+\cf2 assignment = condition ? exprIfTrue : exprIfFalse\par
+\par
+\cf0 The \cf2 filter method \cf0 keeps only the elements of an array that satisfy the callback function passed to it:\par
+Example Code\par
+const numArr = [1, 10, 8, 3, 4, 5]\par
+const numsGreaterThanThree = numArr.filter((num) => num > 3);\par
+console.log(numsGreaterThanThree) // Output: [10, 8, 4, 5]\par
+\cf2\lang1033 SPLIT METHOD\par
+\cf0 The split() method is used to divide a string into substrings based on a specified separator. It then returns these substrings as elements of an array.\par
+Here is an example of taking the words "Hello World" and returning an array of one element:\par
+Example Code\par
+\cf2 const greeting = "Hello World";\par
+greeting.split(); // ["Hello World"]\par
+\par
+\cf0 The split method takes in a parameter known as a separator. The separator is used to tell the computer where each split should occur.\par
+Here is an example of using an empty string as a separator:\par
+\cf2 Example Code\par
+// returns ["h", "e", "l", "l", "o"]\par
+"hello".split(""); \par
+\cf0 Other examples of separators can include a space " ", or a hyphen "-". If you don't provide a separator, the method will return an array with the original string as the only element.\par
+\par
+To reverse an array of elements, you can use \cf2 the reverse method\cf0 . This method reverses the order of the elements in the array in place. The first element becomes the last, and the last element becomes the first.\par
+Here is an example of using the reverse method:\par
+Example Code\par
+// returns [5, 4, 3, 2, 1]\par
+[1, 2, 3, 4, 5].reverse();\par
+\par
+The \cf2 findIndex() array method \cf0 finds and returns the index of the first element in an array that meets the criteria specified by a provided testing function. If no such element is found, the method returns -1.\par
+Here's an example:\par
+Example Code\par
+\cf2 const numbers = [3, 1, 5, 6];\par
+const firstNumLargerThanThree = numbers.findIndex((num) => num > 3);\par
+console.log(firstNumLargerThanThree); // prints index 2\par
+\par
+\highlight4 splice() is an array method \cf0\highlight0 that modifies arrays by removing, replacing, or adding elements at a specified index, while also returning the removed elements. It can take up to three arguments: the first one is the mandatory index at which to start, the second is the number of items to remove, and the third is an optional replacement element. Here's an example:\par
+\cf2 Example Code\par
+\cf3 const fruits = ["mango", "date", "cherry", "banana", "apple"];\par
+\par
+// Remove date and cherry from the array starting at index 1\par
+const removedFruits = fruits.splice(1, 2);\par
+console.log(fruits); // [ 'mango', 'banana', 'apple' ]\par
+console.log(removedFruits); // [ 'date', 'cherry' ]\par
+\cf2\highlight4 array.length\cf0\par
+You've retrieved the task item(s) now, but they still don't reflect in the UI when the page loads. However, they appear when you add a new task.\par
+You can check if there's a task inside taskData using the length of the array. Because 0 is a falsy value all you need for the condition is the array length.\par
+Here is an example checking the length of an array:\par
+Example Code\par
+if (arr.length) \{\par
+  // do something\par
+\}\par
+In that example, if arr has a length greater than 0, the code inside the if statement block will run. If arr has a length of 0, the code inside the if statement block will not run\cf3 .\par
+\par
+\cf0\highlight0 In computer science, a stack is a data structure where items are stored in a \cf2 LIFO (last-in-first-out) manner\cf0 . If you imagine a stack of books, the last book you add to the stack is the first book you can take off the stack. Or an array where you can only .push() and .pop() elements.\par
+The call stack is a collection of function calls stored in a stack structure. When you call a function, it is added to the top of the stack, and when it returns, it is removed from the top / end of the stack\cf3 .\cf0\par
+\cf2 A recursive function is a function that calls itself over and over. But you have to be careful because you can easily create an infinite loop\cf0 . \cf3 That's where the base case comes in. The base case is when the function stops calling itself, and it is a good idea to write it first.\par
+\cf0 Since your \cf2 countdown() function \cf0 will count down from a given number to zero, the base case is when the number parameter is equal to 0. Then it should return to break out of its recursive loop.\par
+Arrays have \cf2 a .some() method\cf0 . Like the .filter() method, .some() accepts a callback function which should take an element of the array as the argument. The .some() method will return true if the callback function returns true for at least one element in the array.\par
+Here is an example of a .some() method call to check if any element in the array is an uppercase letter.\par
+Example Code\par
+const arr = ["A", "b", "C"];\par
+arr.some(letter => letter === letter.toUpperCase());\par
+\par
+The \cf2 array spread syntax \cf0 allows an iterable (like an array) to be expanded in places where zero or more elements are expected. It\rquote s like magic for unpacking elements.\par
+For example:\par
+const arr1 = [1, 2, 3];\par
+const arr2 = [4, 5, 6];\par
+const combined = [...arr1, ...arr2];\par
+console.log(combined);  // Output: [1, 2, 3, 4, 5, 6]\par
+\par
+You can also use it to clone arrays:\par
+const original = [1, 2, 3];\par
+const clone = [...original];\par
+console.\par
+The \cf2 .reduce() method \cf0 takes an array and applies a callback function to condense the array into a single value.\par
+Like the other methods\cf2 , .reduce() \cf0 takes a callback. This callback, however, takes at least two parameters. The first is the accumulator, and the second is the current element in the array. The return value for the callback becomes the value of the accumulator on the next iteration.\par
+Example Code\par
+array.reduce((acc, el) => \{\par
+\});\par
+\cf2 The .reduce() method \cf0 takes a second argument that is used as the initial value of the accumulator. Without a second argument, the .reduce() method uses the first element of the array as the accumulator, which can lead to unexpected results.\par
+To be safe, it's best to set an initial value. Here is an example of setting the initial value to an empty string:\par
+Example Code\par
+array.reduce((acc, el) => acc + el.toLowerCase(), "");\lang9\par
+\par
+To \cf2 chain multiple methods together\cf0 , you can call the join() method on the result of the map() method. For example:\par
+Example Code\par
+array.map().join();\par
+\par
+\cf2 The Array() constructor has a .fill() method \cf0 which can be used to fill an array with a value. You can use this to fill your array with the start value.\par
+\par
+\cf2 Arrays have an .every() method\cf0 . Like the .some() method, .every() accepts a callback function which should take an element of the array as the argument. The .every() method will return true if the callback function returns true for all elements in the array.\par
+Here is an example of a .every() method call to check if all elements in the array are uppercase letters.\par
+Example Code\par
+const arr = ["A", "b", "C"];\par
+arr.every(letter => letter === letter.toUpperCase());\par
+\par
+
+\pard\fi-990\li990\sa200\sl276\slmult1\tab\tab\tab\cf1\lang1033 STATISTICS/ARRAY\cf2\par
+
+\pard\sa200\sl276\slmult1\cf7 Statistics is a way of using math to make sense of data. It helps us understand patterns and trends in information, so we can make predictions and decisions based on that information.\par
+\cf2 The mean \cf7 is the average value of all numbers in a list. The first step in calculating the mean is to take the sum of all numbers in the list.\cf0\lang9\par
+\par
+\cf3\highlight4 To check if a number is even or odd, you can use the modulus operator %. \cf0\highlight0 The modulus operator returns the remainder of the division of two numbers.\par
+Here is an example checking if an array length is even or odd:\par
+Example Code\par
+// check if array length is even\par
+arr.length % 2 === 0;\par
+// check if array length is odd\par
+arr.length % 2 === 1;\par
+If the remainder is 0, the number is even. If the remainder is 1, the number is odd.\par
+\par
+\cf3\highlight4 Here is how to find the middle number of an array with an odd number of elements:\cf2\highlight0\par
+\cf0 Example Code\par
+arr[Math.floor(arr.length / 2)];\par
+Here is a longer example finding the middle number of an array with 5 elements:\par
+Example Code\par
+const numbers = [1, 2, 3, 4, 5];\par
+const middleNumber = numbers[Math.floor(numbers.length / 2)];\par
+console.log(middleNumber); // 3\par
+The reason why you use Math.floor is because the result of dividing an odd number by 2 will be a decimal. Math.floor will round down to the nearest whole number.\par
+\par
+\cf3\highlight4 Here is how to find the two middle numbers of an even list of items\cf8 :\cf0\highlight9\par
+\highlight0 Example Code\par
+// first middle number\par
+arr[arr.length / 2];\par
+// second middle number\par
+arr[(arr.length / 2) - 1];\par
+To find the median, you can use the getMean function which adds the middle numbers and divides the sum by 2.\par
+Example Code\par
+const numbers = [1, 2, 3, 4];\par
+const firstMiddleNumber = numbers[numbers.length / 2];\par
+const secondMiddleNumber = numbers[(numbers.length / 2) - 1];\par
+// result is 2.5\par
+getMean([firstMiddleNumber, secondMiddleNumber]);\par
+\par
+\cf3\highlight4 To calculate the occurrence you can use the following approach:\par
+\cf0\highlight0 Example Code\par
+const numbersArr = [1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 1, 2, 3, 4];\par
+const counts = \{\};\par
+numbersArr.forEach((el) => \{\par
+  if (counts[el]) \{\par
+    counts[el] += 1;\par
+  \} else \{\par
+    counts[el] = 1;\par
+  \}\par
+\});\par
+Check if the current number is already in the counts object. If it is, increment it by 1. If it is not, set it to 1.\par
+Resulting object. The keys are the numbers from the array and the values are the number of times each number appears in the list:\par
+Example Code\par
+\{ 1: 3, 2: 3, 3: 3, 4: 3, 5: 2 \}\par
+\par
+There are a few edge cases to account for when calculating \cf2 the mode of a dataset\cf0 . First, if every value appears the same number of times, there is no mode.\par
+To calculate this, you will use a Set. \cf2 A Set is a data structure \cf0 that only allows unique values. If you pass an array into the Set constructor, it will remove any duplicate values.\par
+\par
+\cf2 Optional chaining (?.) \cf0 helps prevent errors when accessing nested properties that might be null or undefined. For example:\par
+Example Code\par
+const user = \{\par
+  name: "Quincy",\par
+  address: \{\par
+    city: "San Francisco",\par
+    state: "CA",\par
+    country: "USA",\par
+  \},\par
+\};\par
+// Accessing nested properties without optional chaining\par
+const state = user.address.state; // CA\par
+// Accessing a non-existent nested property with optional chaining\par
+const zipCode = user.address?.zipCode; // Returns undefined instead of throwing an error\par
+\par
+\b0\tab\tab\tab\cf1\b LOOPS\par
+\cf2 for loop\cf1 : \cf0\b0 When you have to perform a task repeatedly until a condition is met, you will use a loop. There are many ways to write a loop.\par
+You are going to start with a basic for loop. for loops use the following syntax:\par
+Example Code\par
+\b for (iterator; condition; iteration) \{\par
+  logic;\par
+\}\par
+\b0 The \b iterator \b0 is a variable you can declare specifically in your for loop to control how the loop iterates or goes through your logic.\par
+It is a common convention to use \cf2\b i \cf0\b0 as your iterator variable in a loop. A for loop allows you to declare this in the parentheses (). For example, here is a for loop that declares an index variable and assigns it the value 100.\par
+Example Code\par
+\b for (let index = 100; "second"; "third") \{\par
+\}\par
+The condition of a for loop tells the loop how many times it should iterate. When the condition becomes false, the loop will stop.\par
+\b0 In JavaScript, a Boolean value can be either true or false. \par
+For now, you will use the less than operator (<). This allows you to check if the value on the left is less than the value on the right. For example, count < 3 would evaluate to true if count is 2, and false if count is 4.\par
+\b Your iteration statement will tell your loop what to do with the iterator after each run.\par
+\b0 When you reassign a variable, you can use the variable to reference the previous value before the reassignment. This allows you to do things like add three to an existing number. For example, bees = bees + 3; would increase the value of bees by three.\par
+Your loop should now run eight times. Inside the body of the loop, print the value of the i iterator and see what happens.\par
+for (let i = 0; i < count; i = i + 1) \{\par
+ console.log(i)\par
+\}\par
+To manipulate the result string, you will use a different type of loop. Specifically, a \cf2\b for...of loop\cf0\b0 , which iterates over each item in an iterable object and temporarily assigns it to a variable.\par
+The syntax for a for...of loop looks like:\par
+Example Code\b\par
+for (const value of iterable) \{\par
+\}\par
+Note that you can use const because the variable only exists for a single iteration, not during the entire loop.\par
+\cf2\i concatenation \cf0\b0\i0 means appending a new string to an existing string. For example, hello = hello + " World"; would add the string " World" to the existing string stored in the hello variable. \par
+the special \cf2\b\i escape sequence \\n\cf0\b0\i0 , which is interpreted as a new line when the string is logged. For example:\par
+Example Code\par
+\cf2\b lineOne = lineOne + "\\n" + lineTwo;\par
+\cf0\highlight4 .repeat() method available to strings. This method accepts a number as an argument, specifying the number of times to repeat the target string. For example, using .repeat() to generate the string "Code! Code! Code!":\par
+\par
+Example Code\par
+const activity = "Code! ";\par
+activity.repeat(3);\par
+\par
+\highlight0 ***** \highlight1 You're getting closer! At this point, you're encountering what's known as an off-by-one error, a frequent problem in zero-based indexing languages like JavaScript.\par
+\par
+The first index of your rows array is 0, which is why you start your for loop with i = 0. But repeating a string zero times results in nothing to print.\par
+\par
+To fix this, add 1 to the value of i in your .repeat() call. Do not assign it back to i like you did in your loop conditions. \highlight0 *****\par
+\par
+\cf2 WHILE LOOP:\par
+\cf0\b0 A while loop will run over and over again until the condition specified is no longer true. It has the following syntax:\par
+Example Code\par
+\b while (continueLoop ) \{\par
+  logic;\par
+\}\par
+let continueLoop = false;\par
+let done = 0;\par
+\b0 Right now, if you change continueLoop to true, your while loop will run forever. This is called an \cf2\b infinite loop\cf0\b0 , and you should be careful to avoid these. An infinite loop can lock up your system, requiring a full restart to escape.\par
+To avoid this, start by using the increment operator to increase the value of the done variable inside your loop.\par
+\cf2\b FOR...OF LOOP:\cf0\b0\par
+In previous steps, you learned how to loop through an array using a for loop. \cf2\b You can also use a for...of loop to loop through an array and a NodeList.\par
+\cf0\b0 A for...of loop is used to iterate over elements in an iterable object like an array\b . The variable declared in the loop represents the current element being iterated over.\par
+\b0 Example Code\par
+\b for (const element of elementArray) \{\par
+  console.log(element);\par
+\}\par
+\tab\tab\tab\cf1 NODELIST\cf0\par
+ A NodeList is a list of elements like an array. It contains the elements that match the query selector. You will need to loop through these elements in the list.\par
+A NodeList is an array-like object, which means you can iterate through it and it shares some common methods with an array.\par
+\par
+\tab\tab\tab\cf1 FUNCTION\par
+\cf0\b0 A function is a block of code that can be reused throughout your application. Functions are declared with the following syntax:\par
+Example Code\par
+\b function name(parameter) \{\par
+\}\par
+\b0 The function keyword tells JavaScript that the name variable is going to be a function. \cf2\b parameter is a variable that represents a value that is passed into the function when it is used. A function may have as many, or as few, parameters as you'd like\b0 . \cf0 Like a for loop, the space between the curly braces is the function body.\par
+\b In order to use a function, you need to call it. \b0 A function call tells your application to run the code from the function wherever you choose to call it. The syntax for a function call is the function name followed by parentheses. For example, this code defines and calls a test function.\par
+Example Code\par
+\b function test() \{\par
+\}\par
+test();\par
+ All functions in JavaScript return a value, meaning they provide the defined result of calling them for you to use elsewhere.\par
+ By default, functions return undefined as their value.\par
+\b0 In order to return something else, you need to use the return keyword. Here is an example of a function that returns the string "Functions are cool!":\par
+\par
+Example Code\par
+\b function demo() \{\par
+  return "Functions are cool!";\par
+\}\par
+\cf2 When you have a value that is explicitly written in your code, like the "Hello!" string in your function, it is considered to be hard-coded. Hard-coding a value inside a function might not make it as reusable as you'd like.\cf0\par
+Instead, you can define parameters for the function\highlight1 . Parameters are special variables that are given a value when you call the function, and can be used in your function to dynamically change the result of the function's code.\highlight0\par
+To add a parameter to your function, you need to add a variable name inside the parentheses. For example, this demo function has a name parameter:\par
+Example Code\par
+function demo(name) \{\par
+\}\par
+\highlight10 A function does not have to return a hard-coded value. It can return the value stored in a variable. Parameters are special variables for a function, so they can also be returned.\par
+\highlight11 If you open your console again, you'll see that your padRow function is returning undefined, even though you defined a return value! This is because parameters need to be given a value when you call the function.\par
+\par
+When you pass a value to a function call, that value is referred to as an argument. Here is an example of calling a demo function and passing "Naomi" as the argument for the name parameter.\par
+\par
+\highlight0 Example Code\par
+function demo(name) \{\par
+  return name;\par
+\}\par
+demo("Naomi");\par
+\cf2\highlight9 Values returned out of a function are used by calling the function. You can use the function call directly as the value it returns, or capture the returned value in a variable. This way, you can use the value assigned to a locally scoped variable, outside the function it was created in.\par
+Example Code\par
+function getName() \{\par
+  const name = "Camper cat";\par
+  return name;\par
+\}\par
+console.log(getName()); // "Camper cat"\par
+const capturedReturnValue = getName();\par
+console.log(capturedReturnValue); // "Camper cat"\par
+console.log(name); // reference error\par
+\cf3\highlight0 An important thing to know about the \cf2\i return keyword \cf3\i0 is that it does not just define a value to be returned from your function, it also stops the execution of your code inside a function or a block statement. This means any code after a return statement will not run.\par
+ \cf0\b0 A function can return a value for your application to consume separately.\par
+In a function, the return keyword is used to specify a return value. For example, this function would return the value given to the first parameter:\par
+Function parameters act as placeholders for values that you pass to the function when you call it.\par
+Example Code\par
+function name(parameter) \{\par
+  return parameter;\par
+\}\par
+\cf12 A function call allows you to actually use a function. You may not have been aware of it, but the methods like .\cf1\b\i push() \cf12\b0\i0 that you have been using have been function calls.\par
+A function is called by referencing the function's name, and adding (). Here's how to call a test function:\par
+Example Code\par
+test();\par
+\tab\tab\tab\cf1\b ALERT FUNCTION\cf12\par
+\cf0 Browsers have a built in alert() function, which you can use to display a pop-up message to the user. The message to display is passed as the argument to the alert() function\b0 .\par
+\par
+\tab\tab\tab\cf1\b ARROW FUNCTION \par
+\cf2 An arrow function is an anonymous function expression and a shorter way to write functions. Anonymous means that the function does not have a name. Arrow functions are always anonymous.\par
+\cf0 Here is the basic syntax:\par
+Example Code\par
+() => \{\}\par
+To create a named arrow function, you can assign the function to a variable:\par
+Example Code\par
+const exampleFunction = () => \{\par
+  // code goes here\par
+\}\par
+\cf2 To call a named arrow function expression, you can reference the function by its name\cf0\par
+\cf3 Just like regular functions, arrow functions can accept multiple parameters.\par
+\cf0 Here is an example of a named arrow function with one parameter:\par
+Example Code\par
+\cf3 const greet = (name) => \{\par
+  console.log(`Hello, $\{name\}!`);\par
+\};\par
+\cf0 If the function only has one parameter, you can omit the parentheses around the parameter list like this:\par
+Example Code\par
+\cf3 const greet = name => \{\par
+  console.log(`Hello, $\{name\}!`);\par
+\};\par
+\cf0 Just like regular functions, arrow functions can return values.\par
+Here is an example of an arrow function returning the result of multiplying two numbers:\par
+Example Code\par
+const multiplyTwoNumbers = (num1, num2) => \{\par
+  return num1 * num2;\par
+\}\par
+// Output: 12\par
+console.log(multiplyTwoNumbers(3, 4));\par
+\cf13\highlight4 If the arrow function is returning a simple expression\cf14 , you can omit the return keyword and the curly braces \{\}. \cf15 This is called an implicit return\cf13 .\par
+\cf0\highlight0 Example Code\par
+\cf2 const multiplyTwoNumbers = (num1, num2) => num1 * num2;\par
+\cf0 If your arrow function has multiple lines of code in the function body, then you need to use the return keyword and the curly braces \{\}.\par
+Example Code\par
+const getTax = (price) => \{\par
+  const taxRate = 0.08;\par
+  const tax = price * taxRate;\par
+  return tax;\par
+\};\par
+\highlight4 Function parameters can be initialized with default values\highlight0 . If a function is called without an argument, then the default value will be used:\par
+Example Code\par
+\cf2 const greeting = (name = "Anonymous") => \{\par
+  return "Hello " + name;\par
+\cf0\} \par
+console.log(greeting("John")); // Hello John\par
+console.log(greeting()); // Hello Anonymous\par
+\par
+\highlight4 Remember that function references are not called with parentheses.\par
+\par
+\highlight1 Because you will be writing algorithms that won't immediately have a return value, set a fallback value for array to be an empty array. Here is an example of a function that has a fallback value:\par
+Example Code\par
+const myFunction = (string = "") => \{\par
+\}\par
+\par
+\highlight0\tab\tab\tab\cf1 FUNCTION WITHIN A FUNCTION\cf0\par
+The concept of returning a function within a function is called \cf1 currying\cf0 . This approach allows you to create a variable that holds a function to be called later, but with a reference to the parameters of the outer function call.\par
+For example:\par
+Example Code\par
+const innerOne = elemValue(1);\par
+const final = innerOne("A");\par
+innerOne would be your inner function, with num set to 1, and final would have the value of the cell with the id of "A1". This is possible because functions have access to all variables declared at their creation. This is called closure.\par
+\par
+In your elemValue function, you explicitly declared a function called inner and returned it. However, because you are using arrow syntax, you can implicitly return a function. For example:\par
+Example Code\par
+const curry = soup => veggies => \{\};\par
+curry is a function which takes a soup parameter and returns a function which takes a veggies parameter. \par
+\par
+You can pass a \cf1 function reference as a callback parameter\cf0 . A function reference is a function name without the parentheses. For example:\par
+Example Code\par
+const myFunc = (val) => `value: $\{val\}`;\par
+const array = [1, 2, 3];\par
+const newArray = array.map(myFunc);\par
+The .map() method here will call the myFunc function, passing the same arguments that a .map() callback takes. The first argument is the value of the array at the current iteration, so newArray would be [value: 1, value: 2, value: 3].\par
+\par
+Your addCharacters(char1) is also returning a function, which returns another function. You need to make another function call to access that innermost function reference for the .map() callback. \cf2 JavaScript allows you to immediately invoke returned functions:\par
+\cf0 Example Code\par
+myFunc(1)("hi");\par
+\par
+\highlight4 You'll notice that you are not using your match parameter. In JavaScript, it is common convention to prefix an unused parameter with an underscore _. You could also leave the parameter empty like so: (, char1) but it is often clearer to name the parameter for future readability.\highlight0\par
+\b0\par
+\tab\tab\tab\cf1\b IF STATEMENT\par
+\cf0\b0  An if statement allows you to run a block of code only when a condition is met. They use the following syntax:\par
+Example Code\par
+if (condition) \{\par
+  logic\par
+\}\par
+In addition to if statements, JavaScript also has else if statements. else if statements allow you to check multiple conditions in a single block of code.\par
+Here is the syntax for an else if statement:\par
+Example Code\par
+if (condition1) \{\par
+  // code to run if condition1 is true\par
+\} else if (condition2) \{\par
+  // code to run if condition2 is true\par
+\} else if (condition3) \{\par
+  // code to run if condition3 is true\par
+\}\par
+If the first condition is false, JavaScript will check the next condition in the chain. If the second condition is false, JavaScript will check the third condition, and so on.\par
+Sometimes you will want to run different code when all of the if...else if conditions are false. You can do this by adding an else block.\par
+An else block will only evaluate if the conditions in the if and else if blocks are not met.\par
+Here the else block is added to the else if block.\par
+Example Code\par
+if (condition) \{\par
+  // this code will run if condition is true\par
+\} else if (condition2) \{\par
+  // this code will run if the first condition is false\par
+\} else \{\par
+  // this code will run \par
+  // if the first and second conditions are false\par
+\}\par
+\tab\tab\tab\cf1\b TERNARY OPERATOR\cf0\b0\par
+\b The ternary operator is a conditional operator and can be used as a one-line if-else statement. The syntax is: condition ? expressionIfTrue : expressionIfFalse.\b0\par
+Here is an example of returning a value using an if-else statement and a refactored example using a ternary operator:\par
+Example Code\par
+\b // if-else statement\par
+if (score > 0) \{\par
+  return score\par
+\} else \{\par
+  return default_score\par
+\b0\}\par
+\cf2\b // ternary operator\par
+return score > 0 ? score : default_score\par
+\par
+\tab\tab\tab\cf1 LOGICAL \cf2 OR \cf1 OPERATOR\cf2\par
+\cf0 The logical OR operator will use the first value if it is truthy \f1\endash  that is, anything apart from NaN, null, undefined, 0, -0, 0n, "", and false. Otherwise, it will use the second value\cf2 .\par
+For example: num < 10 || num > 20.\par
+\par
+\f0\lang1033\tab\tab\tab\cf1 THE LOGIC AND OPERATOR \cf2 &&\cf1\f1\lang9\par
+\cf2 The logical AND operator checks if two statements are true.\par
+\cf0\b0 Example Code\cf2\b\par
+\cf0 if (firstName === "Quincy" && lastName === "Larson") \{\par
+\}\f0\par
+\b0\par
+\tab\tab\tab\cf1\b BOLEAN\par
+\cf0\b0 "false" is a string, which when evaluated to a boolean becomes true. This means "false" is a truthy value.\cf1\b\par
+\cf2 A truthy value is a value that is considered true when evaluated as a boolean. Most of the values you encounter in JavaScript will be truthy.\cf1\par
+\cf3 A falsy value is the opposite - a value considered false when evaluated as a boolean. JavaScript has a defined list of falsy values. Some of them \highlight4 include false, 0, "", null, undefined, and NaN\par
+\par
+\cf1\highlight0\tab\tab\tab EQUALITY OPERATOR\par
+\cf0\b0 The equality operator can lead to some strange behavior in JavaScript. For example, "0" == 0 is true, even though one is a string and one is a number.\par
+\b The strict equality operator === \b0 is used to check if two values are equal and share the same type. As a general rule, this is the equality operator you should always use. With the strict equality operator, "0" === 0 becomes false, because while they might have the same value of zero, they are not of the same type.\highlight4\i\par
+\highlight0\b\i0 The strict inequality operator !== \b0 allows you to check if two values are not equal, or do not have the same type. The syntax is similar to the equality operator: value !== 4.\par
+\par
+\tab\tab\tab\cf1\b DOM (Document Object Model)\par
+\cf0\b0 JavaScript interacts with the HTML using the Document Object Model, or DOM. \highlight4 The DOM is a tree of objects that represents the HTML. You can access the HTML using the document object, which represents your entire HTML document.\par
+\highlight0 One method for finding specific elements in your HTML is using the \cf2\b\i querySelector() \cf0\b0\i0 method. The querySelector() method takes a CSS selector as an argument and returns the first element that matches that selector. For example, to find the <h1> element in your HTML, you would write:\par
+Example Code\par
+\b let h1 = document.querySelector("h1");\par
+\b0 Note that h1 is a string and matches the CSS selector you would use.\par
+\b By default, the HTML element that shows the monster's stats has been hidden with CSS\b0 . When the player clicks the "Fight dragon" button, the monster's stats should be displayed. You can accomplish this by using the style and display properties on the monsterStats element.\par
+The style property is used to access the inline style of an element and the display property is used to set the visibility of an element.\par
+Here is an example of how to update the display for a paragraph element:\par
+Example Code\par
+\b const paragraph = document.querySelector('p');\par
+paragraph.style.display = 'block';\par
+\cf2\par
+To access an HTML element with a given id name, you can use the getElementById() method\cf0 . \b0 Here's an example of how to use this method:\par
+Example Code\par
+\b <h1 id="title">Main title</h1>\par
+\b0 Example Code\par
+\b const mainTitleElement = document.getElementById('title');\par
+\par
+You will want to number the entries a user adds. To get all of the number inputs, \cf16 you can use the querySelectorAll() method.\par
+\cf3 The querySelectorAll() method returns a NodeList of all the elements that match the selector. A NodeList is an array-like object, so you can access the elements using bracket notation.\par
+\cf0 Each entry will have a text input for the entry's name, and a number input for the calories. To get a count of the number of entries, you can query by text inputs. Note that you cannot query by number inputs, as you have an extra number input for the user's calorie budget.\par
+Pass the string \cf3 input[type="text"] to the querySelectorAll() method\cf0 . Remember that you will need to use single quotes for your string, so that you can use double quotes within.\par
+This will return a NodeList of all the text inputs in the form. You can then access the length property of the NodeList to get the number of entries. Do this on the same line.\par
+\par
+\cf2 createElement() is a DOM method \cf0 you can use to dynamically create an element using JavaScript. To use createElement(), you call it, then pass in the tag name as a string:\par
+Example Code\par
+// syntax\par
+document.createElement(tagName)\par
+// example\par
+document.createElement('div')\par
+You can also assign it to a variable:\par
+Example Code\par
+const divElement = document.createElement('div')\par
+\par
+\cf2 The createTextNode() method is used to create a text node. \cf0 To use it, you call it and pass in the text as a string:\par
+Example Code\par
+document.createTextNode("your text")\par
+You can also assign it to a variable:\par
+Example Code\par
+const myText = document.createTextNode("your text")\par
+\par
+JavaScript provides the id and ariaLabel properties you need to use for this.\par
+For example, element.id would set an id attribute, and element.ariaLabel would set an aria-label attribute. Both of them accept their values as a string.\par
+\par
+\cf2 appendChild() lets you add a node or an element as the child of another element. \cf0 In the example below, the text "Click me" would be attached to the button:\par
+Example Code\par
+const parentElement = document.createElement("button")\par
+const parentElementText = document.createTextNode("Click me")\par
+// attach the text "Click me" to the button\par
+parentElement.appendChild(parentElementText)\par
+\par
+\tab\tab\tab\cf1 SETTIMEOUT FUNCTION\par
+\cf0 The \cf2 setTimeout function \cf0 takes two arguments: a callback function and a number representing the time in milliseconds to wait before executing the callback function.\par
+For example, if you wanted to log "Hello, world!" to the console after 3 seconds, you would write:\par
+Example Code\par
+setTimeout(() => \{\par
+  console.log("Hello, world!");\par
+\}, 3000);\par
+setTimeout() function is asynchronous, meaning that it doesn't stop the execution of the rest of your code. \par
+While asynchronous, or async, code can be difficult to understand at first, it has many advantages. One of the most important is that it allows you to write non-blocking code.\par
+For example, imagine you're baking a cake, and you put the cake in the oven and set a timer. You don't have to sit in front of the oven waiting the entire time \f1\endash  you can wash dishes, read a book, or do anything else while you wait for the timer to go off.\par
+Async code works in a similar way. You can start an async operation and other parts of your code will still work while that operation is running.\f0\par
+\par
+\b0\tab\tab\tab\cf1\b ONCLICK\par
+\cf0\b0 button1 represents your first button element. These elements have a special property called \cf2\b\i onclick\cf0\b0\i0 , which you can use to determine what happens when someone clicks that button.\par
+You can access properties in JavaScript a couple of different ways. The first is with dot notation. Here is an example of using dot notation to set the onclick property of a button to a function reference.\par
+Example Code\par
+\b button.onclick = myFunction;\par
+\b0 In this example, button is the button element, and myFunction is a reference to a function. When the button is clicked, myFunction will be called.\par
+\par
+\tab\tab\tab\cf1\b ADDEVENTLISTENER\cf0\b0\par
+\b The following example uses the addEventListener method to add a click event to a button. When the button is clicked, the printName function is called.\b0\par
+Example Code\par
+\cf2\b <button class="btn">Print name</button>\par
+Example Code\par
+const button = document.querySelector('.btn');\par
+function printName() \{\par
+  console.log("Jessica");\par
+\}\par
+button.addEventListener('click', printName);\par
+\cf0 The addEventListener method takes two arguments. The first is the event to listen to. (Ex. 'click') The second is the callback function, or the function that runs when the event is triggered.\par
+\par
+\cf2 In JavaScript, the \highlight4 change event \highlight0 is used to detect when the value of an HTML element has changed:\par
+Example Code\par
+element.addEventListener("change", () => \{\par
+\});\par
+\highlight4 The keydown event \cf7\highlight0 fires every time a user presses a key on their keyboard, and is a good way to add more interactivity to input elements.\par
+Here is the syntax for using \cf2 the destructuring assignment in the parameter list of the arrow function:\par
+\cf7 Example Code\par
+btn.addEventListener('click', (\{ target \}) => \{\par
+  console.log(target);\par
+\});\par
+\cf0\tab\tab\tab\cf2 insertAdjacentHtml\cf0\par
+The insertAdjacentHtml method takes two arguments. The first argument is a string that specifies the position of the inserted element. The second argument is a string containing the HTML to be inserted.\par
+\b0\par
+\tab\tab\tab\cf1\b INNERTEXT\cf0\b0\par
+The innerText property controls the text that appears in an HTML element. For example:\par
+Example Code\par
+\b <p id="info">Demo content</p> \b0\par
+Example Code\par
+\b const info = document.querySelector("#info"); \par
+info.innerText = "Hello World"; \par
+\b0 The following example would change the text of the \cf2\highlight4 p \cf0\highlight0 element from \highlight4 Demo content \highlight0 to \highlight4 Hello World.\par
+\par
+\highlight0\tab\tab\tab\cf1\b INNERHTML\par
+\cf0\b0 In order for \cf2\b the &#x2620; emoticon\cf0\b0  text to properly display on the page, you will need to use the innerHTML property.\par
+\cf2 The innerHTML property allows you to access or modify the content inside an HTML element using JavaScript\cf0 .\par
+Here is an example of updating the content for this paragraph element using the innerHTML property.\par
+Example Code\par
+\b <p id="demo">This is a paragraph.</p>\par
+Example Code\par
+document.querySelector("#demo").innerHTML = "Hello, innerHTML!";\par
+\par
+\cf16 NOTE: Values from an HTML input field are received as strings in JavaScript. You'll need to convert these strings into numbers before performing any calculations. Converting string values into numbers will be covered in a future step.\par
+\cf0\b0\par
+\b To see your new HTML content for the targetInputContainer, you will need to use the \cf3\i innerHTML \cf0\i0 property.\par
+\b0 The innerHTML property sets or returns the HTML content inside an element.\par
+Here is a form element with a label and input element nested inside.\par
+Example Code\par
+\cf2\b <form id="form">\par
+  <label for="first-name">First name</label>\par
+  <input id="first-name" type="text">\par
+</form>\par
+\cf0\b0 If you want to add another label and input element inside the form, then you can use the innerHTML property as shown below:\par
+Example Code\par
+\cf3\b const formElement = document.getElementById("form");\par
+const formContent = `\par
+  <label for="last-name">Last name</label>\par
+  <input id="last-name" type="text">\par
+`;\par
+formElement.innerHTML += formContent;\par
+\tab\tab\tab\cf1 INNERHTML / INNERTEXT\cf0\par
+The difference between innerText and innerHTML is that innerText will not render HTML elements, but will display the tags and content as raw text.\cf3\tab\cf0\b0\tab\par
+\highlight4\par
+\highlight0\tab\tab\tab\cf1\b ESCAPE \\\par
+\cf0\b0 You need to wrap the text Store in double quotes. Because your string is already wrapped in double quotes, you'll need to escape the quotes around Store. You can escape them with a backslash \\. Here is an example:\par
+Example Code\par
+\b const escapedString = "Naomi likes to play \\"Zelda\\" sometimes.";\par
+\par
+\tab\tab\tab\cf1 OBJECTS\cf0\par
+\b0 Objects are non primitive data types that store key-value pairs. Non primitive data types are mutable data types that are not \highlight4 undefined, null, boolean, number, string, or symbol\highlight0 . Mutable means that the data can be changed after it is created.\par
+Here is the basic syntax for an object:\par
+Example Code\par
+\b\{\par
+  key: value\par
+\}\par
+\cf2 Objects are similar to arrays, except that instead of using indexes to access and modify their data, you access the data in objects through properties.\cf0\par
+\cf3 Properties consist of a key and a value. The key is the name of the property, and the value is the data stored in the property.\cf0\par
+\b0 Here is an example of an object with a single property:\par
+Example Code\par
+\b const obj = \{\par
+  name: "Quincy Larson"\par
+\};\par
+\cf2 If the property name (key) of an object has a space in it, you will need to use single or double quotes around the name.\cf0\par
+\b0 Here is an example of an object with a property name that has a space:\par
+Example Code\par
+\cf2\b const spaceObj = \{\par
+  "Space Name": "Kirk",\par
+\};\par
+\cf0\b0 If you tried to write a key without the quotes, it would throw an error:\par
+Example Code\par
+\cf3\b const spaceObj = \{\par
+  // Throws an error\par
+  Space Name: "Kirk",\par
+\};\par
+\cf2 There are two ways to access the properties of an object: dot notation (.) and bracket notation ([]), similar to an array.\cf3\par
+Dot notation is what you use when you know the name of the property you're trying to access ahead of time.\par
+\cf0\b0 Example Code\cf3\b\par
+\cf0 object.property;\cf3\par
+\cf0\b0 Here is a sample of using dot notation (.) to read the name property of the developer object:\par
+Example Code\par
+\b const developer = \{\par
+  name: "Jessica",\par
+\}\cf3\par
+// Output: Jessica\par
+console.log(developer.name); \par
+\cf2 The second way to access the properties of an object is bracket notation ([]). If the property of the object you are trying to access has a space in its name, you will need to use bracket notation.\cf3\par
+\cf0\b0 Example Code\cf3\b\par
+objectName["property name"];\par
+\cf0\b0 Here is a sample of using bracket notation to read an object's property:\par
+Example Code\par
+\cf3\b const spaceObj = \{\par
+  "Space Name": "Kirk",\par
+\};\par
+\cf0 spaceObj["Space Name"]; // "Kirk"\cf3\b0\par
+\cf0 Pass in only the first element of the locations array by adding [0] at the end of the variable. For example: myFunction(arg[0]);.\par
+\b This is called bracket notation. Values in an array are accessed by index. Indices are numerical values and start at 0 - this is called zero-based indexing. \cf2 arg[0] \cf0 would be the first element in the arg array.\par
+\cf2 Object.freeze(obj) \cf0 ensure that you can't modify  object by adding or removing any properties. \cf2 Object.freeze() \cf0 which will freeze this object and prevent any changes being made to it.\par
+The \cf2 object destructuring \cf0 syntax allows you to unpack values from arrays and objects:\par
+Example Code\par
+\cf2 const developerObj = \{\par
+  name: "Jessica Wilkins",\par
+  isDeveloper: true\par
+\};\par
+// Object destructuring\par
+const \{ name, isDeveloper \} = developerObj;\par
+\par
+Object properties consist of key/value pairs.\cf0  You can use shorthand property names when declaring an object literal. When using the shorthand property name syntax, the name of the variable becomes the property key and its value the property value.\par
+The following example declares a user object with the properties userId, firstName, and loggedIn.\par
+Example Code\par
+const userId = 1;\par
+const firstName = "John";\par
+const loggedIn = true;\par
+const user = \{\par
+  userId,\par
+  firstName,\par
+  loggedIn,\par
+\};\par
+console.log(user); // \{ userId: 1, firstName: 'John', loggedIn: true \}\par
+\par
+\cf2 To check if a property on a given object exists or not, you can use the hasOwnProperty() method.\par
+The hasOwnProperty() method \cf0 returns true or false depending on if the property is found on the object or not.\par
+Here is an example of how to use the hasOwnProperty() method:\par
+Example Code\par
+const developerObj = \{\par
+  name: 'John',\par
+  age: 34,\par
+\}\par
+developerObj.hasOwnProperty('name'); // true\par
+developerObj.hasOwnProperty('salary'); // false\par
+\par
+When working with objects where the property name and value are the same, you can use the shorthand property name syntax. This syntax allows you to omit the property value if it is the same as the property name.\par
+Example Code\par
+// using shorthand property name syntax\par
+obj = \{\par
+  a, b, c\par
+\}\par
+The following code is the same as \par
+Example Code\par
+obj = \{\par
+  a: a,\par
+  b: b,\par
+  c: c\par
+\}\par
+\par
+\tab\tab\tab\cf1 MATH\cf0\par
+\b0 The Math object in JavaScript contains static properties and methods for mathematical constants and functions. One of those is \cf2\b\i Math.random()\cf0\b0\i0 , \b which generates a random number from 0 (inclusive) to 1 (exclusive)\b0 . Another is \cf2\b\i Math.floor(), \cf0\i0 which rounds a given number down to the nearest integer.\par
+Using these, you can generate a random number within a range. For example, this generates a random number between 1 and 5: Math.floor(Math.random() * 5) + 1\b0 ;\par
+\cf2\b Math.abs() \cf0\b0 is a built-in JavaScript method that will return the absolute value of a number.\par
+Example Code\par
+\b const num = -5;\par
+Math.abs(num); // 5\par
+\par
+Your next calculation is the \cf2 range\cf0 , which is the difference between the largest and smallest numbers in the list.\par
+You previously learned about the global \cf2 Math object. Math has a .min() method to get the smallest number from a series of numbers, and the .max() method \cf0 to get the largest number. Here's an example that gets the smallest number from an array:\par
+\par
+Example Code\par
+const numbersArr = [2, 3, 1];\par
+console.log(Math.min(...numbersArr));\par
+// Expected output: 1\par
+\par
+To calculate a root exponent, such as  x\f2\u8722?\u8722?\u8730?\f0 n\par
+ , you can use an inverted exponent  x1/n\par
+ . \cf2 JavaScript has a built-in Math.pow() function\cf0  that can be used to calculate exponents.\par
+Here is the basic syntax for the Math.pow() function:\par
+Example Code\par
+Math.pow(base, exponent);\par
+Here is an example of how to calculate the square root of 4:\par
+Example\f3  \f0 Code\par
+const\f3  \f0 base\f3  = \f0 4\f3 ;\f0\par
+const\f3  \f0 exponent\f3  = \f0 0\f3 .\f0 5\f3 ;\f0\par
+\f3 // \f0 returns\f3  \f0 2\par
+Math\f3 .\f0 pow\f3 (\f0 base\f3 , \f0 exponent\f3 );\par
+\par
+\cf2 The Math object has a .sqrt() method \cf0 specifically for finding the square root of a number.\par
+In mathematics, an \cf2 infix is a mathematical operator \cf0 that appears between its two operands. For example, 1 + 2 is an infix expression.\par
+To parse these expressions, you will need to map the symbols to relevant functions.\par
+\par
+\highlight4 Because of the way computers store and work with numbers, calculations involving decimal numbers can result in some strange behavior. For example, 0.1 + 0.2 is not equal to 0.3. This is because computers store decimal numbers as binary fractions, and some binary fractions cannot be represented exactly as decimal fractions.\par
+\par
+We want to clean up the number result from your calculation. Wrap your calculation in parentheses (don't include the return statement!) and call the .toFixed() method on it. Pass the .toFixed() method the number 2 as an argument. This will round the number to two decimal places and return a string.\f0\lang9\par
+\highlight0\par
+\cf1\lang1033\tab\tab\tab\tab NUMBER CONSTRUCTOR\cf0\par
+The Number constructor is a function that converts a value to a number. If the value cannot be converted, it returns NaN which stands for "Not a Number".\par
+\b0 Here is an example:\par
+Example Code\par
+\b Number('10'); // returns the number 10\par
+Number('abc'); // returns NaN\par
+\par
+\lang9 A good way to check and normalize numbers in JavaScript is to use the built-in \cf2 parseInt() function\cf0 , which converts a string into an integer or whole number. parseInt() takes at least one argument, a string to be converted into an integer, and returns either an integer or NaN which stands for Not a Number. For example:\par
+Example Code\par
+parseInt(2.2); // 2\par
+parseInt("2e+3"); // 2\par
+parseInt("e") // NaN\par
+\par
+you can use \cf2 the isNaN() function\cf0 . This function takes in a string or number as an argument, and returns true if it evaluates to NaN. For example:\par
+Example Code\par
+isNaN("test"); // true\par
+isNaN(2); // false\par
+isNaN("3.5"); // false\par
+\par
+To divide numbers in JavaScript, use \cf2 the division operator (/). \cf0 For example:\par
+Example Code\par
+const quotient = 5 / 2; // 2.5\par
+In the example above, 5 is the dividend, or the number to be divided, and 2 is the divisor, or the number to divide by. The result, 2.5, is called the quotient.\par
+\par
+\cf2 the remainder operator (%), \cf0 which returns the remainder of the division of two numbers. For example:\par
+Example Code\par
+const remainder = 5 % 2; // 1\par
+In other words, the dividend, 5, can be divided by the divisor, 2, multiple times. Then you're left with a remainder of 1.\par
+\par
+\cf2 The toFixed() method in JavaScript converts a number to a string\cf0 , rounding the number to a specified number of decimal places. This is useful for formatting numbers to a fixed number of decimal places, particularly when dealing with financial calculations or displaying user-friendly values.\par
+\cf2 Here's a simple example:\par
+javascript\par
+const num = 5.56789;\par
+console.log(num.toFixed(2));  // Output: "5.57"\par
+In this example, num.toFixed(2) rounds the number 5.56789 to two decimal places and returns the string "5.57".\par
+\cf0 A few important points about toFixed():\par
+The result is always a string.\par
+It rounds the number if necessary, and adds trailing zeros if there are fewer decimal places than specified.\par
+The method can take an argument between 0 and 20, specifying the number of digits after the decimal point.\par
+The issue with .toFixed() returning a string is that you want to be able to perform calculations with the tax rate. To fix this, you can pass the .toFixed() call (including the calculation) to the parseFloat() function. This will convert the fixed string back into a number, preserving the existing decimal places.\par
+\par
+\cf16\par
+\tab\tab\tab\cf1 TEMPLATE LITERALS\cf16\par
+\cf0\b0 JavaScript has a feature called template literals, which allow you to interpolate variables directly within a string. Template literals are denoted with backticks ``, as opposed to single or double quotes. Variables can be passed in to a template literal by surrounding the variable with $\{\} \f1\endash  the value of the variable will be inserted into the string.\par
+For example:\par
+Example Code\par
+\b const name = "Naomi";\par
+const templateLiteral = `Hello, my name is $\{name\}~!`;\par
+console.log(templateLiteral);\par
+The console will show the string "Hello, my name is Naomi~!".\f0\lang1033\par
+\b0\par
+\tab\tab\tab\cf1\b SPREAD OPERATOR (...)\par
+\cf2 The spread operator (...) allows you to copy all elements from one array into another\cf3 . It can also be used to concatenate multiple arrays into one\cf2 . \cf0\b0 In the example below, both arr1 and arr2 have been spread into combinedArr:\par
+Example Code\par
+\b const arr1 = [1, 2, 3];\par
+const arr2 = [4, 5, 6];\par
+const combinedArr = [...arr1, ...arr2];\par
+console.log(combinedArr); // Output: [1, 2, 3, 4, 5, 6]\par
+\par
+\tab\tab\tab\cf1 TEXTCONTENT\cf0\par
+textContent sets the text of a node and allows you to set or retrieve the text content of an HTML element.\par
+Example Code\par
+<div id="example">This is some text content</div>\par
+Example Code\par
+const element = document.getElementById('example');\par
+console.log(element.textContent); // Output: This is some text content\par
+You can use a ternary operator to conditionally set the text content value. Here is an example of assigning the result of a ternary operator to a variable:\par
+Example Code\par
+const example = condition ? "I'm true" : "I'm false";\par
+\par
+\tab\tab\tab\cf1 SETATTRIBUTE\cf0\par
+\cf2 The setAttribute() method \cf0 in JavaScript is used to set or update the value of an attribute on a specified HTML element. If the attribute already exists, setAttribute() updates its value; if it doesn\rquote t, the method adds the attribute with the specified name and value.\par
+Here\rquote s a simple example:\par
+// Select the button element\par
+        var button = document.getElementById('myButton');\par
+        // Set a new attribute 'class' with the value 'btn'\par
+        button.setAttribute('class', 'btn');\par
+\par
+\cf2 Another way to update an attribute in JavaScript is to use the following syntax:\cf0\par
+Example Code\par
+el.attribute = value;\par
+The property names for hyphenated HTML attribute values, such as aria-label, follow camel case, becoming ariaLabel.\par
+Example Code\par
+el.ariaLabel = "Aria Label Value";\par
+\par
+\tab\tab\tab\cf2 DATE \cf1 CONSTRUCTOR\cf0\par
+\highlight4 In JavaScript, there are many built-in constructors that create objects. A constructor is like a regular function, but starts with a capital letter, and is initialized with the new operator.\par
+\highlight0 For example, you can use the \cf2 Date() constructor \cf0 with the new operator to create a new Date object that returns a string with the current date and time:\par
+Example Code\par
+\cf2 const currentDate = new Date();\par
+console.log(currentDate);\par
+// Output:\par
+// Mon Aug 23 2021 15:31:00 GMT-0400 (Eastern Daylight Time)\par
+\cf0\highlight4 The Date object has a number of methods that allow you to get the date and time in different formats.\par
+\highlight0 One of those is \cf2 the .getDate() method, \cf0 which returns a number between 1 and 31 that represents the day of the month for that date. For example:\par
+Example Code\par
+\cf2 const date = new Date();\par
+const dayOfTheMonth = date.getDate();\par
+console.log(dayOfTheMonth); // 20\par
+\cf0\highlight4 The .\cf2 getMonth() \cf0 method returns a number between 0 and 11. This represents the month for the date provided, where 0 is January and 11 is December. Because the number this method returns is zero-based, you need to add 1 to it to get the expected month number.\par
+\par
+The .\cf2 getFullYear() \cf0 method returns a number which represents the year for the provided date.\par
+\par
+The .\cf2 getHours() \cf0 method returns a number between 0 and 23. This represents the hour for the provided date, where 0 is midnight and 23 is 11 p.m.\par
+\par
+The .\cf2 getMinutes() \cf0 method returns a number between 0 and 59 which represents the minutes for the provided date.\par
+\par
+Date.now() returns the number of milliseconds elapsed since January 1, 1970 00:00:00 UTC.\par
+\par
+Example Code\par
+console.log(Date.now()); // 1628586800000\par
+\par
+\highlight0\tab\tab\tab\cf1 SWITCH STATEMENT\cf0\par
+A switch statement is used to compare an expression against multiple possible values and execute different code blocks based on the match. It's commonly used for branching logic.\par
+For example, here's how to compare the expression dayOfWeek against possible values:\par
+Example Code\par
+\cf2 switch (dayOfWeek) \{\par
+  case 1:\par
+    console.log("It's Monday!");\par
+    break;\par
+  case 2:\par
+    console.log("It's Tuesday!");\par
+    break;\par
+  // ...cases for other workdays\par
+  default:\par
+    console.log("It's the weekend!");\par
+\}\tab\par
+\cf0 you can add a case clause in the switch statement that checks for a match against the expression expr, followed by code to run if there's a match. Here's an example where the case clause checks that expr is equal to the string "case123":\par
+\cf2 Example Code\par
+switch (expr) \{\par
+  case 'case123':\par
+    // Write your logic here\par
+\}\par
+\cf0 In a switch statement, the \cf2 default case \cf0 is executed when none of the previous case conditions match the value being evaluated. It serves as a catch-all for any other possible cases. For example:\par
+Example Code\tab\par
+\cf2 const dayOfWeek = 7;\par
+switch (dayOfWeek) \{\par
+  case 1:\par
+    console.log("It's Monday!");\par
+    break;\par
+  case 2:\par
+    console.log("It's Tuesday!");\par
+    break;\par
+  // ...cases for other workdays\par
+  default:\par
+    console.log("It's the weekend!");\par
+\}\par
+\par
+\tab\tab\tab\cf1 LOCALSTORAGE\cf2\par
+\cf0 LocalStorage is a web storage feature of JavaScript that lets you persist data by storing the data as a key:value pair.\par
+localStorage offers methods for saving, retrieving, and deleting items. The items you save can be of any JavaScript data type.\par
+For instance\cf2 , the setItem() method \cf0 is used to save an item, and the \cf2 getItem() method retrieves \cf0 the item. To delete a specific item, you can utilize the \cf2 removeItem() method\cf0 , or if you want to delete all items in the storage, you can use \cf2 clear().\cf0\par
+Here's how you can save an item:\par
+Example Code\par
+\cf2 localStorage.setItem("key", value); // value could be string, number, or any other data type\par
+\cf0 If you check the "Application" tab of your browser console, you'll notice a series of [object Object]. This is because everything you save in localStorage needs to be in string format.\par
+To resolve the issue, wrap the data you're saving in \cf2 the JSON.stringify() method\cf0 . Then, check local storage again to observe the results\par
+The item you retrieve is a string, as you saved it with JSON.stringify(). To view it in its original form before saving, you need to use JSON.parse().\par
+Use getItem() to retrieve the myTaskArr array again. This time, wrap it inside \cf2 JSON.parse(), \cf0 assign it to the variable getTaskArrObj and log the getTaskArrObj to the console.\par
+Check the console to see the difference between getTaskArr and getTaskObj\par
+\cf2 localStorage.removeItem("data");\par
+localStorage.clear();\par
+\cf0\tab\tab\tab\par
+\tab\tab\tab\cf1 MODAL\cf0\par
+A modal is an element that prevents all interaction with elements outside it until the modal has been dismissed.\par
+The HTML dialog element has a \cf2 showModal() method \cf0 that can be used to display a modal dialog box on a web page.\par
+\cf2 Example Code\par
+dialogElement.showModal();\par
+\cf0 he HTML dialog element has a \cf2 close() method \cf0 that can be used to close a modal dialog box on a web page.\par
+\cf2 Example Code\par
+dialogElement.close();\par
+\par
+\tab\tab\tab\cf1 GLOBAL WINDOW\cf2\par
+The global window object represents the browser window (or tab). \cf7 It has an \cf2 onload property \cf7 which allows you to define behavior when the window has loaded the entire page, including stylesheets and scripts.\par
+\par
+\cf2 Browsers have a built-in confirm() function \cf7 which displays a confirmation prompt to the user. confirm() accepts a string, which is the message displayed to the user. It returns true if the user confirms, and false if the user cancels.\par
+\par
+\tab\tab\tab\cf1 API (Application Programming Interface)\cf7\par
+ If you want data from an online source, you need use an API (Application Programming Interface). An API lets people from outside of an organization retrieve its internal data.\par
+There is a method called fetch that allows code to receive data from an API by sending a GET request.\par
+Here is how you can make a GET request with \cf2 the fetch() method\cf7 :\par
+Example Code\par
+fetch("url-goes-here")\par
+\par
+\cf2 The fetch() method returns a Promise\cf7 , which is a placeholder object that will either be fulfilled if your request is successful, or rejected if your request is unsuccessful.\par
+If the Promise is fulfilled, it resolves to a Response object, and you can use the .\cf2 then() method \cf7 to access the Response.\par
+Here's how you can chain .then() to the fetch() method:\par
+Example Code\par
+fetch("sample-url-goes-here")\par
+  .then((res) => res)\par
+\par
+The data you get from a GET request is not usable at first. To make the data usable, you can use the .json() method on the Response object to parse it into JSON. If you expand the Prototype of the Response object in the browser console, you will see the .json() method there.\par
+\cf2 The .catch() method \cf7 is another asynchronous JavaScript method you can use to handle errors. This is useful in case the Promise gets rejected.\par
+\par
+To populate the forum leaderboard with data, you will need to request the data from an API. This is known as an \cf1 asynchronous operation\cf7 , which means that tasks execute independently of the main program flow.\par
+You can use the \cf2 async keyword \cf7 to create an asynchronous function, which returns a promise.\par
+Example Code\par
+const example = async () => \{\par
+  console.log("this is an example");\par
+\};\par
+\par
+Here you'll use a \cf2 try...catch \cf7 statement instead.\par
+The try block is designed to handle potential errors, and the code inside the catch block will be executed in case an error occurs.\par
+Example Code\par
+\cf2 try \{\par
+  const name = "freeCodeCamp";\par
+  name = "fCC";\par
+\} catch (err) \{\par
+\cf7   console.log(err); // TypeError: Assignment to constant variable.\par
+\par
+ Now you will \cf2 use the await keyword \cf7 to handle the asynchronous nature of the fetch() method.\par
+The await keyword waits for a promise to resolve and returns the result.\par
+Example Code\par
+const example = async () => \{\par
+  const data = await fetch("https://example.com/api");\par
+  console.log(data);\par
+\par
+\cf1\tab\tab\tab WEB AUDIO API\par
+\cf0\b0 you'll learn about the Web Audio API and how to use it to play songs. All modern browsers support the Web Audio API, which lets you generate and process audio in web applications.\par
+\b pause() is a method of the Web Audio API for pausing music files.\cf7\par
+\par
+\tab\tab\tab\cf1 JAVASCRIPT CANVAS API\cf7\par
+Before you can begin building out the functionality for the game, you will need to set up the ability to add 2D graphics.\par
+The Canvas API can be used to create graphics in games using JavaScript and the HTML canvas element.\par
+You will need to use the getContext method which will provide the context for where the graphics will be rendered.\par
+Example Code\par
+\cf2 canvas.getContext("2d");\cf7\par
+The canvas element has a width property which is a positive number that represents the width of the canvas.\par
+Example Code\par
+\cf2 canvas.width\par
+The innerWidth property is a number that represents the interior width of the browser window.\par
+The innerHeight property is a number that represents the interior height of the browser window.\cf7\par
+\tab\tab\tab\cf1 JAVASCRIPT CLASS\cf7\par
+You are already familiar with an HTML class, but JavaScript also has a class. In JavaScript, a class is like a blueprint for creating objects. It allows you to define a set of properties and methods, and instantiate (or create) new objects with those properties and methods.\par
+The class keyword is used to declare a class. Here is an example of declaring a Computer class:\par
+Example Code\par
+\cf2 class Computer \{\};\par
+Classes have a special constructor method\cf7 , which is called when a new instance of the class is created. The constructor method is a great place to initialize properties of the class. Here is an example of a class with a constructor method:\par
+Example Code\par
+\cf2 class Computer \{\par
+  constructor() \{\par
+  \}\par
+\}\par
+The this keyword in JavaScript is used to refer to the current object. Depending on where this is used, what it references changes. \cf7 In the case of a class, it refers to the instance of the object being constructed. You can use the this keyword to set the properties of the object being instantiated. Here is an example:\par
+Example Code\par
+class Computer \{\par
+  constructor() \{\par
+    this.ram = 16;\par
+  \}\par
+\}\par
+\cf2 Your ShoppingCart class needs the ability to add items. \cf7 Create an empty addItem method, which takes two parameters: id and products. Creating a method might look like this:\par
+Example Code\par
+class Computer \{\par
+  constructor() \{\par
+    this.ram = 16;\par
+  \}\par
+  addRam(amount) \{\par
+    this.ram += amount;\par
+  \}\par
+\}\par
+The first parameter, id, is the id of the product the user has added to their cart. The second parameter, products, is an array of product objects. By using a parameter instead of directly referencing your existing products array, this method will be more flexible if you wanted to add additional product lists in the future.\par
+\cf2 a draw() method\cf7 , which will be responsible for creating the player's width, height, position, and fill color.\par
+fillRect(x, y, width, height)\par
+\cf16\lang9\par
+\tab\tab\tab\cf1 REGEX (Regular expressions)\par
+\cf0 Regular expressions, often shortened to "regex" or "regexp", are patterns that help programmers match, search, and replace text. Regular expressions are powerful, but can be difficult to understand because they use so many special characters.\cf16\par
+\cf0 To match specific characters in a string, you can use Regular Expressions or "regex" for short.\par
+\cf2 Regex in JavaScript is indicated by a pattern wrapped in forward slashes. \cf0\b0 The following example will match the string literal "hello":\par
+Example Code\par
+\b const regex = /hello/;\par
+\b0 The current pattern will match the exact text "hello", which is not the desired behavior. Instead, you want to search for +, -, or spaces. Replace the pattern in your regex variable with \\+- to match plus and minus characters.\par
+Note that you need to use the backslash \\ character to escape the + symbol because it has a special meaning in regular expressions.\par
+\b const regex = /\\+-/;\par
+\b0 In regex, shorthand character classes allow you to match specific characters without having to write those characters in your pattern. Shorthand character classes are preceded with a backslash (\\). The character class \\s will match any whitespace character. Add this to your regex pattern.\b\par
+const regex = /\\+-\\s/;\par
+\b0 Your current pattern won't work just yet. /+-\\s/ looks for +, -, and a space in order. This would match +- hello but would not match +hello.\par
+To tell the pattern to match each of these characters individually, you need to turn them into a character class. This is done by wrapping the characters you want to match in brackets. For example, this pattern will match the characters h, e, l, or o:\par
+Example Code\par
+\b const regex = /[helo]/;\par
+\b0 Turn your +-\\s pattern into a character class. Note that you no longer need to escape the + character, because you are using a character class.\par
+\b function cleanInputString(str) \{\par
+  const regex = /\\+-\\s/;\par
+\}\par
+\b0 Regex can also take specific flags to alter the pattern matching behavior. Flags are added after the closing /. The g flag, which stands for "global", will tell the pattern to continue looking after it has found a match. Here is an example:\par
+Example Code\par
+\b const helloRegex = /hello/g;\b0\par
+Add the g flag to your regex pattern.\par
+\b function cleanInputString(str) \{\par
+  const regex = /[+-\\s]/g;\par
+\}\par
+\b0 JavaScript provides a .replace() method that enables you to replace characters in a string with another string. This method accepts two arguments. The first argument is the character sequence to be replaced, which can be either a string or a regex pattern. The second argument is the string that replaces the matched sequence.\par
+Since strings are immutable, the replace method returns a new string with the replaced characters.\par
+In this example, the replace method is used to replace all instances of the letter l with the number 1 in the string hello.\par
+Example Code\par
+\b "hello".replace(/l/g, "1");\par
+\par
+function cleanInputString(str) \{\par
+  const regex = /[+-\\s]/g;\par
+  return str.replace(regex, '');\par
+\}\par
+\b0 In HTML, number inputs allow for exponential notation (\b such as 1e10\b0 ). You need to filter those out.\par
+The e in a number input can also be an uppercase E. Regex has a flag for this, however \f1\endash  \b the i flag, which stands for "insensitive".\par
+\b0 Example Code\par
+\b /Hello/i\par
+\b0 The following regex would match hello, Hello, HELLO, and even hElLo because of the i flag. This flag makes your pattern case-insensitive.\par
+\b function isInvalidInput(str) \{\par
+  const regex = /e/i;\par
+\}\par
+\b0 Number inputs only allow the e to occur between two digits. To match any number, you can use the character class [0-9]. This will match any digit between 0 and 9.\par
+Add this character class before and after e in your pattern.\par
+\b function isInvalidInput(str) \{\par
+    const regex = /[0-9]e[0-9]/i;\par
+  \}\par
+\b0 The + modifier in a regex allows you to match a pattern that occurs one or more times. To match your digit pattern one or more times, add a plus after each of the digit character classes. For example: [0-9]+.\b\par
+  const regex = /[0-9]+e[0-9]+/i;\par
+\}\par
+\b0 There is a shorthand character class to match any digit: \\d. Replace your [0-9] character classes with this shorthand.\b\par
+function isInvalidInput(str) \{\par
+  const regex = /\\d+e\\d+/i;\par
+\}\par
+\b0\i\f0 Strings have a \cf3 .match() method, \cf0 which takes a regex argument. .match() will return an array of match results \f1\endash  containing either the first match, or all matches if the global flag is used.\par
+Example Code\par
+\cf3 const str = 'example string';\par
+const regex = /example/;\par
+const result = str.match(regex); // Returns ['example']\i0\f0\par
+\cf0 Now it is time to test your isInvalidInput function. For this test, you want to check if the function can detect scientific notation like 1e3 or 10e2. While this is a valid way to represent numbers, it is not a valid input for your calorie counter project.\par
+Below your isInvalidInput function, add a console statement. Inside that console statement, call the isInvalidInput function with an argument of "1e3".\par
+Open up the console to see the result. In the next step, you will learn more about what that result means.\par
+\i\f1 console.log(isInvalidInput("1e3"));\par
+\i0 When you open the console, you should see this result:\par
+Example Code\par
+\b [ '1e3', index: 0, input: '1e3', groups: undefined ]\par
+The match method returns an array with any matches found in the string.\par
+Here is a complete breakdown of that information:\par
+"1e3" is the matched value against the /\\d+e\\d+/i regex.\par
+index: 0 is the index of the matched value in the string.\par
+input: '1e3' is the original string that was matched.\par
+\b0 groups: undefined are the matched groups, which are not used in this case. You will learn more about groups in a later project.\par
+Now it is time to test for a valid input. Update your console statement to the following: console.log(isInvalidInput("10")).\par
+Open up the console to see the result. You will learn more about what this result means in the next step.\par
+\b\i console.log(isInvalidInput("1\f0\lang1033 0\f1\lang9 "));\b0\par
+When you open the console, you should see the result of null. The match method returns null when no match is found. In this case, the isInvalidInput function should return null when the input is a valid number without any scientific notation.\par
+null in JavaScript is a special primitive that represents the intentional absence of a value. In a boolean context, null is considered falsy which evaluates to false in a conditional statement.\par
+Strings have a \cf2 .match() method\cf0 , which accepts a regular expression as an argument and determines if the string matches that expression.\par
+Instead of using the \cf2 .match() method, \cf0 you can use the \cf2 .test() method \cf0 of a regular expression to test if a string matches the pattern. Unlike .match(), .test() returns a boolean value indicating whether or not the string matches the pattern.\par
+The alternate sequence | can be used to match either the text on the left or the text on the right of the |. For example, the regular expression /yes|no/ will match either yes or no.\par
+\b A character class is defined by square brackets, and matches any character within the brackets. For example, [aeiou] matches any character in the list aeiou. You can also define a range of characters to match using a hyphen. For example, [a-z] matches any character from a to z.\par
+ the + quantifier can be used - this matches one or more consecutive occurrences. For example, the regular expression /a+/ matches one or more consecutive a characters.\par
+Use the | token to allow hundred, thousand, million, or billion between your digits and dollars.\par
+\b0 A capture group is a way to define a part of the expression that should be captured and saved for later reference. You can define a capture group by wrapping a part of your expression in parentheses. For example, /h(i|ey) camper/ would match either hi camper or hey camper, and would capture i or ey in a group.\par
+The ? quantifier matches zero or one occurrence of the preceding character or group. For example, the regular expression /colou?r/ matches both color and colour, because the u is optional.\par
+Replace the first literal space with the \\s* expression. The \\s character class matches whitespace, such as spaces, tabs, and new lines. The * quantifier means "match the previous character 0 or more times".\par
+You don't actually need the match value from your capture group, so you can turn it into a non-capturing group. This will allow you to group the characters together without preserving the result.\par
+To create a non-capturing group in a regular expression, you can add ?: after the opening parenthesis of a group. For instance, (?:a|b) will match either a or b, but it will not capture the result.\par
+If you try entering the message free money, you'll notice it doesn't match your expression! This is because \\s doesn't match the beginning or end of the text.\par
+To match the beginning of the text, you can use the ^ anchor. This asserts that your pattern match starts at the beginning of the full string.\par
+Like the ^ anchor, you can use the $ anchor to match the end of the string.\par
+\par
+\f0\lang1033\{\{\{\{    \par
+\cf17\highlight18\f1\lang9 To enable editing and deleting for each task, add an onclick attribute to both buttons. Set the value of the onclick attribute to editTask(this) for the Edit button and deleteTask(this) for the Delete button. The editTask(this) function will handle editing, while the deleteTask(this) function will handle deletion.\par
+this is a keyword that refers to the current context. In this case, this points to the element that triggers the event \endash  the buttons.\par
+\cf0\highlight0\f0\lang1033\}\}\}\}\b\i0\lang9\par
+\par
+}
+ 
